@@ -49,6 +49,11 @@ def main(out="data.json"):
          if f.get("event") and nxt["id"] <= f["event"] < nxt["id"] + HORIZON),
         key=lambda r: (r[0], r[1]))
 
+    fxall = sorted(
+        ([f["event"], f["team_h"], f["team_a"], f["team_h_difficulty"], f["team_a_difficulty"]]
+         for f in fixtures if f.get("event") and f["event"] >= nxt["id"]),
+        key=lambda r: (r[0], r[1]))
+
     def num(x, nd=2):
         return round(float(x), nd) if x not in (None, "") else 0
 
@@ -118,7 +123,7 @@ def main(out="data.json"):
         "next": {"id": nxt["id"], "deadline": nxt["deadline_time"]},
         "avg": last.get("average_entry_score") or 0,
         "highest": last.get("highest_score") or 0,
-        "teams": teams, "fx": fx, "players": players, "dct": dct, "rw": rw, "l5": l5, "pc": pc, "hist": hist_out,
+        "teams": teams, "fx": fx, "fxall": fxall, "players": players, "dct": dct, "rw": rw, "l5": l5, "pc": pc, "hist": hist_out,
     }
     with open(out, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
