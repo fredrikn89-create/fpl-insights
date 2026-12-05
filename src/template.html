@@ -62,6 +62,10 @@ th{font:500 11px var(--mono);text-decoration:underline dotted var(--line);text-u
 th.on{color:var(--pitch)} th.on::after{content:" ▾"} th.on.asc::after{content:" ▴"}
 th:first-child,td:first-child,th.l,td.l{text-align:left}
 tbody tr:hover{background:var(--pitch-soft)}
+#ptable th:first-child,#ptable td:first-child,#ctable th:first-child,#ctable td:first-child{position:sticky;left:0;z-index:1;background:var(--surface);box-shadow:1px 0 0 var(--line)}
+#ptable th:first-child,#ctable th:first-child{z-index:3}
+#ptable tbody tr:hover td:first-child,#ctable tbody tr:hover td:first-child{background:var(--surface);background-image:linear-gradient(var(--pitch-soft),var(--pitch-soft))}
+@media(max-width:640px){#ptable td.name .nm,#ctable td.club .nm{justify-content:flex-start}#ptable td.name .badge{display:none}#ptable td.name{white-space:normal;max-width:34vw;min-width:96px;overflow-wrap:anywhere}}
 td.name{font-weight:600}
 td.name small{display:block;font:400 12px var(--body);color:var(--muted)}
 .pos{font:600 11px var(--mono);padding:2px 6px;border-radius:4px;border:1px solid var(--line)}
